@@ -1,8 +1,10 @@
 """Las imágenes: los íconos de los Items y el Gaturro dibujado con Piezas, como en el juego."""
 
 import subprocess
+from pathlib import Path
 
 from mgitems.acciones import valor_de_accion
+from mgitems.dibujo_editable import para_editar
 from mgitems.ffdec import FFDecNoDisponible
 from mgitems.gaturro import (
     CLASE_CARA, CLASE_CUERPO, CLASE_PLANTILLA, COLORES, CUADRO_QUIETO_DEL_VEHICULO, EMOTE_SUBCLIPS,
@@ -123,6 +125,24 @@ class Imagenes:
         return {"ok": True, "svg": componer(cuerpo, piezas, colores), "sin_imagen": sin_imagen, "sin_lugar": sin_lugar,
                 "no_se_ven": no_se_ven, "transporte": sin_pose,
                 "colores_de_fabrica": COLORES}
+
+    def exportar_dibujo(self, partes: dict, colores: dict | None, emote: str | None, ruta: str) -> dict:
+        """Guarda en `ruta` el Gaturro de `gaturro` como dibujo para editar (SVG: `dibujo_editable`).
+
+        `afuera` son las Piezas que no quedaron en el dibujo: sin imagen, sin lugar en este Gaturro, las que el juego no
+        dibujaría y el vehículo que todavía no se puede armar."""
+        resultado = self.gaturro(partes, colores, emote)
+        if not resultado["ok"]:
+            return resultado
+        try:
+            Path(ruta).parent.mkdir(parents=True, exist_ok=True)
+            Path(ruta).write_text(para_editar(resultado["svg"]), encoding="utf-8")
+        except OSError as e:
+            return {"ok": False, "error": f"No se pudo guardar el dibujo: {e.strerror or e}"}
+        afuera = [*resultado["sin_imagen"], *resultado["sin_lugar"], *(n["ruta"] for n in resultado["no_se_ven"])]
+        if resultado["transporte"]:
+            afuera.append(resultado["transporte"]["ruta"])
+        return {"ok": True, "ruta": ruta, "afuera": sorted(set(afuera))}
 
     def gaturro_en_vivo(self, partes: dict, colores: dict | None = None, emote: str | None = None,
                         animacion: str | None = None, personalizacion: dict | None = None) -> dict:

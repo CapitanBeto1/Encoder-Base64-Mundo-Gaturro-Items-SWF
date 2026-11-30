@@ -177,7 +177,7 @@ function actualizarControles() {
   const puedeGenerar = vista === "agregar" ? items.length > 0 : vista === "trucar" || esNpc() ? lookActual.lista.length > 0 : Object.keys(lookActual.partes).length > 0;
   $("generar").disabled = !listo || !puedeGenerar;
   $("guardar-look").disabled = $("descartar-look").disabled = $("nuevo-look").disabled = $("importar-look").disabled = !listo;
-  $("abrir-mis-looks").disabled = !listo;
+  $("abrir-mis-looks").disabled = $("exportar-dibujo").disabled = !listo;
   $("borrar-look").disabled = !listo || !lookActual.id;
   $("nombre-look").disabled = $("cambiar-base").disabled = $("agregar-fuente").disabled = $("todas-las-fuentes").disabled = $("abrir-archivo-looks").disabled = !listo;
   mostrarBarraLook();

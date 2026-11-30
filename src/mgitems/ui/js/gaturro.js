@@ -105,6 +105,24 @@ async function dibujarGaturro() {
   $("estado-gaturro").replaceChildren(...avisos.map((a) => Object.assign(etiqueta(a, "aviso-gaturro"), { title: a })));
 }
 
+// --- El Gaturro como dibujo para editar (SVG): el Gaturro original del juego con las Piezas del Look, quieto ---
+
+// La primera vez se exportan las Piezas con FFDec (unos segundos): se hace antes de pedir dónde guardarlo, mostrando
+// que se está preparando; después, guardarlo es al momento.
+$("exportar-dibujo").addEventListener("click", async () => {
+  const look = [{ ...lookActual.partes }, coloresDe(lookActual), lookActual.emote ?? null];
+  const preparado = await mientras("Preparando el dibujo del Gaturro…", () => api().gaturro(...look));
+  if (!preparado.ok) return avisarLista(preparado.error, "error");
+  avisarLista("");
+  const resultado = await trabando(() => api().exportar_dibujo(...look));
+  if (resultado.cancelado) return;
+  if (!resultado.ok) return avisarLista(resultado.error, "error");
+  const faltan = resultado.afuera.map(claseDeRuta);
+  if (Object.keys(lookActual.personalizacion ?? {}).length) faltan.push("la personalización de las Piezas");
+  avisarLista(`Dibujo guardado en ${resultado.ruta}.` + (faltan.length ? ` No lleva: ${faltan.join(", ")}.` : ""),
+    faltan.length ? "advertencia" : "exito");
+});
+
 // --- "Elige tus colores": un selector de tono + saturación y brillo por color, como en el juego ---
 
 function hexAHsv(hex) {

@@ -104,6 +104,13 @@ class Puente:
             return {"ok": False, "cancelado": True}
         return self._nucleo.corregir_ruta(id_componente, ruta)
 
+    def exportar_dibujo(self, partes: dict, colores: dict | None = None, emote: str | None = None) -> dict:
+        ruta = _dialogo(webview.FileDialog.SAVE, save_filename="Gaturro.svg",
+                        file_types=("Dibujo SVG (*.svg)", "Todos los archivos (*.*)"))
+        if not ruta:
+            return {"ok": False, "cancelado": True}
+        return self._nucleo.exportar_dibujo(partes, colores, emote, ruta)
+
     def guardar_encode(self, encode: str) -> dict:
         if self._nucleo.tiene_swf_trucado(encode):
             # Una Prenda trucada necesita también su SWF: se guarda todo en una carpeta.
