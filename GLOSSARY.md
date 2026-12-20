@@ -90,3 +90,8 @@ Un programa en el lenguaje de los NPC del juego (`INICIO: DO`, `inventory.add`, 
 **Encode**:
 Un Script codificado en Base64, listo para que el juego lo cargue. Es la unidad que se guarda, se importa y se comparte.
 _Avoid_: Payload, txt
+
+## Juego
+
+**Nivel** (del jugador):
+El del juego, del 1 al 99: sale de sumar la experiencia de sus tres habilidades (`level/social`, `level/competitive`, `level/explorer`, atributos del Gaturro) y compararla con la tabla del cliente (`ProfileStats`). La pestaña Nivel arma un Encode que reemplaza esas tres por la experiencia del nivel elegido, repartida en partes iguales, y termina con un `levelup.explorer 10` para que el juego lo muestre en el momento (con su cartel y premio si sube). No confundir con las capas de una Parte (ver Capa).

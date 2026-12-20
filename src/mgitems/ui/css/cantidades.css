@@ -1,10 +1,10 @@
-/* Pestaña Monedas */
+/* Pestañas Monedas y Nivel: un número grande, botones con números y un campo para escribir otro */
 
 /* ============================================================
    Variables de color (--m-*): definen la paleta del panel.
    ============================================================ */
 
-#vista-monedas {
+.vista-cantidad {
   --m-panel:        rgba(10, 10, 10, 0.72);
   --m-num:          #ffffff;
   --m-label:        rgba(255, 255, 255, 0.5);
@@ -20,7 +20,7 @@
    Panel de cantidad (usa variables --m-*)
    ============================================================ */
 
-.monedas-pantalla {
+.pantalla-cantidad {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -58,14 +58,14 @@
    Chips
    ============================================================ */
 
-.chips-monedas {
+.chips-cantidad {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 16px;
 }
 
-.chip-moneda {
+.chip-cantidad {
   flex: 1;
   min-width: 70px;
   padding: 10px 12px;
@@ -78,11 +78,11 @@
   transition: background 0.12s, border-color 0.12s, box-shadow 0.12s, transform 0.08s;
 }
 
-.chip-moneda:hover {
+.chip-cantidad:hover {
   transform: translateY(-1px);
 }
 
-.chip-moneda:active {
+.chip-cantidad:active {
   transform: translateY(0);
 }
 
@@ -109,7 +109,7 @@
   transition: background 0.25s;
 }
 
-.input-monedas-custom {
+.input-cantidad {
   display: block;
   width: 100%;
   padding: 10px 14px;
@@ -122,10 +122,10 @@
   -moz-appearance: textfield;
 }
 
-.input-monedas-custom::-webkit-inner-spin-button,
-.input-monedas-custom::-webkit-outer-spin-button { -webkit-appearance: none; }
+.input-cantidad::-webkit-inner-spin-button,
+.input-cantidad::-webkit-outer-spin-button { -webkit-appearance: none; }
 
-.input-monedas-custom:focus {
+.input-cantidad:focus {
   outline: none;
 }
 

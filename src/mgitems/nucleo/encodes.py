@@ -5,7 +5,16 @@ from pathlib import Path
 from mgitems.destinos import DESCARTADO, descarte_por_nombre
 from mgitems.items import es_ruta_valida, filtrar_por_prefijos, separar_prefijos, separar_rutas
 from mgitems.nucleo._comun import _cantidad
-from mgitems.script import EncodeInvalido, codificar, decodificar, generar_script, generar_script_monedas, leer_script
+from mgitems.script import (
+    NIVEL_MAXIMO,
+    EncodeInvalido,
+    codificar,
+    decodificar,
+    generar_script,
+    generar_script_monedas,
+    generar_script_nivel,
+    leer_script,
+)
 
 
 class Encodes:
@@ -113,6 +122,13 @@ class Encodes:
             return {"ok": False, "error": "La cantidad tiene que ser un número entero mayor que 0."}
         script = generar_script_monedas(cantidad)
         return {"ok": True, "monedas": cantidad, "script": script, "encode": codificar(script)}
+
+    def dar_nivel(self, nivel: int) -> dict:
+        """Encode que deja al jugador en `nivel` (del 1 al 99)."""
+        if not isinstance(nivel, int) or isinstance(nivel, bool) or not 1 <= nivel <= NIVEL_MAXIMO:
+            return {"ok": False, "error": f"El nivel tiene que ser un número del 1 al {NIVEL_MAXIMO}."}
+        script = generar_script_nivel(nivel)
+        return {"ok": True, "nivel": nivel, "script": script, "encode": codificar(script)}
 
     def guardar_encode(self, encode: str, ruta: str) -> dict:
         try:

@@ -153,6 +153,8 @@ function mostrarEncode(resultado) {
     $("resumen").textContent = `Prenda trucada: ${resultado.prenda.ruta} con ${n === 1 ? "1 Pieza" : `${n} Piezas`}.` + (resultado.prenda.tipo === "mochila" ? " Está en la mochila: usalo para vestirte." : "");
   } else if (resultado?.monedas) {
     $("resumen").textContent = `Encode para recibir ${resultado.monedas.toLocaleString("es")} monedas.`;
+  } else if (resultado?.nivel) {
+    $("resumen").textContent = `Encode para quedar en el nivel ${resultado.nivel}.`;
   } else if (resultado?.colores) {
     $("resumen").textContent = "Colores del Gaturro: recibí el Encode en el juego para aplicarlos.";
   } else if (resultado) {
@@ -184,8 +186,8 @@ function actualizarControles() {
   for (const nombre of PESTANAS) $(`pestana-${nombre}`).disabled = !conectado || ocupado;
   $("usar-comportamiento").disabled = $("comportamiento-a-mano").disabled = !listo;
   $("copiar").disabled = $("guardar").disabled = !listo || !$("encode").value;
-  $("entregar").disabled = !listo || (vista === "monedas" ? !$("encode").value : !items.length);
-  $("generar-monedas").disabled = !listo;
+  $("entregar").disabled = !listo || (PESTANAS_DE_CANTIDAD.includes(vista) ? !$("encode").value : !items.length);
+  for (const nombre of PESTANAS_DE_CANTIDAD) $(`generar-${nombre}`).disabled = !listo;
   $("cantidad-todos").disabled = $("aplicar-cantidad-todos").disabled = !listo || items.length === 0;
 }
 
