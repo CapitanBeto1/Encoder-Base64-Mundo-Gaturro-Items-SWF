@@ -7,7 +7,9 @@ let vista = "agregar";
 // Looks, Acciones y Trucar Prenda usan la misma pantalla (el Gaturro, los casilleros y el inventario), cada una
 // con su documento: lo que se está editando en una queda guardado mientras se está en otra.
 const PESTANAS_DEL_EDITOR = ["looks", "acciones", "trucar", "tiendas", "portales", "minijuegos", "fondos"];
-const PESTANAS = ["agregar", "trucar", "looks", "acciones", "tiendas", "portales", "minijuegos", "fondos", "monedas", "terminator"];
+const PESTANAS = ["agregar", "trucar", "looks", "acciones", "tiendas", "portales", "minijuegos", "fondos", "monedas", "nivel", "terminator"];
+// Monedas y Nivel: un número y su Encode (js/cantidades.js).
+const PESTANAS_DE_CANTIDAD = ["monedas", "nivel"];
 // Tiendas, Portales y Minijuegos: cualquier Item que, puesto en la casa, hace lo mismo que un NPC del juego.
 // Fondos: un objeto cuyo dibujo tiene varios cuadros, que muestra el elegido (comportamiento `painting`).
 const PESTANAS_NPC = { tiendas: "tienda", portales: "portal", minijuegos: "minijuego", fondos: "fondo" };
@@ -80,6 +82,10 @@ const PESTANA = {
     generar: "Generar Encode",
     pasos: () => [["Generá el Encode", hayEncode()], ["Agregá al juego", false]],
   },
+  nivel: {
+    generar: "Generar Encode",
+    pasos: () => [["Elegí el nivel y generá el Encode", hayEncode()], ["Agregá al juego", false]],
+  },
   terminator: {
     pasos: () => [
       ["Cargá los objetos", terminatorCargado],
@@ -106,14 +112,14 @@ function cambiarVista(nueva) {
   }
   vista = nueva;
   const pantalla = PESTANAS_DEL_EDITOR.includes(vista) ? "looks" : vista;
-  for (const nombre of ["agregar", "looks", "monedas", "terminator"]) $(`vista-${nombre}`).hidden = nombre !== pantalla;
+  for (const nombre of ["agregar", "looks", ...PESTANAS_DE_CANTIDAD, "terminator"]) $(`vista-${nombre}`).hidden = nombre !== pantalla;
   for (const nombre of PESTANAS) $(`pestana-${nombre}`).setAttribute("aria-selected", String(nombre === vista));
   document.querySelector("main").classList.toggle("modo-looks", pantalla === "looks");
   document.querySelector("main").classList.toggle("modo-acciones", vista === "acciones");
   document.querySelector("main").classList.toggle("modo-trucar", vista === "trucar");
   document.querySelector("main").classList.toggle("modo-npc", esNpc());
   document.querySelector("main").classList.toggle("modo-fondos", esFondos());
-  document.querySelector("main").classList.toggle("modo-monedas", vista === "monedas");
+  document.querySelector("main").classList.toggle("modo-cantidad", PESTANAS_DE_CANTIDAD.includes(vista));
   document.querySelector("main").classList.toggle("modo-terminator", vista === "terminator");
   $("aplicar-look").textContent = dePestana().aplicar;
   $("nombre-look").placeholder = dePestana().nombre;

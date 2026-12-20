@@ -124,7 +124,7 @@ button:disabled:not(:is(.dialogo-mis-looks, .dialogo-colores) *) {
 :is(.marca-animado, .capas-casillero) { background: var(--c-violeta); color: var(--c-tinta); }
 
 /* --- Campos y listas --- */
-:is(input[type="text"], input[type="search"], input:not([type]), input.cantidad, textarea, select):not(:is(.dialogo-mis-looks, .dialogo-colores) *) {
+:is(input[type="text"], input[type="search"], input:not([type]), input.cantidad, input.input-cantidad, textarea, select):not(:is(.dialogo-mis-looks, .dialogo-colores) *) {
   appearance: none; background-color: var(--c-blanco); color: var(--c-texto); border: 1px solid var(--c-borde); border-radius: 8px; box-shadow: none;
 }
 :is(input, textarea, select):focus:not(:is(.dialogo-mis-looks, .dialogo-colores) *) { outline: none; border-color: var(--c-violeta); box-shadow: 0 0 0 2px var(--c-lila-suave); }
@@ -184,7 +184,7 @@ input[type="checkbox"] { accent-color: var(--c-violeta); }
 /* Sin contornos en las letras (los ponía la estética anterior), salvo en las ventanas que copian al juego. */
 :not(:is(.dialogo-mis-looks, .dialogo-colores, .dialogo-mis-looks *, .dialogo-colores *)) { -webkit-text-stroke: 0; }
 .icono-npc { color: var(--c-lila); }
-.monedas-pantalla { background: var(--c-violeta); color: var(--c-tinta); box-shadow: 0 4px 0 var(--c-violeta-oscuro); }
+.pantalla-cantidad { background: var(--c-violeta); color: var(--c-tinta); box-shadow: 0 4px 0 var(--c-violeta-oscuro); }
 /* Las etiquetas de tipo de la ventana del Item base: legibles. */
 .fila-base .tipo-prenda { background: var(--c-violeta); color: var(--c-tinta); }
 .fila-base .tipo-mochila { color: #4a2300; }
@@ -352,7 +352,7 @@ main.modo-trucar #agregar-trucada { flex: 1 1 auto; min-width: 0; font-size: 12p
 :is(#ayuda-grilla-items, #ayuda-grilla, .ayuda-grilla) { color: var(--c-texto) !important; }
 .pantalla-label { color: rgba(255, 255, 255, 0.85) !important; }
 .separador-custom span { color: var(--c-suave) !important; }
-.vista[id="vista-monedas"] { --m-sep-txt: var(--c-suave); }
+.vista-cantidad { --m-sep-txt: var(--c-suave); }
 
 /* --- Modo oscuro: la misma estética, con superficies oscuras (lo elige el botón de la columna de pestañas) --- */
 [data-modo="oscuro"] {
@@ -530,7 +530,7 @@ body {
 :is(#pestana-agregar) { --grupo: var(--c-celeste); }
 :is(#pestana-trucar, #pestana-looks, #pestana-acciones) { --grupo: var(--c-rosa); }
 :is(#pestana-tiendas, #pestana-portales, #pestana-minijuegos, #pestana-fondos) { --grupo: var(--c-naranja); }
-:is(#pestana-monedas, #pestana-terminator) { --grupo: var(--c-verde-claro); }
+:is(#pestana-monedas, #pestana-nivel, #pestana-terminator) { --grupo: var(--c-verde-claro); }
 .pestana :is(svg, .ic) { color: var(--grupo); }
 .pestana[aria-selected="true"] { background: var(--grupo) !important; color: var(--c-tinta-oscura) !important; }
 .pestana[aria-selected="true"] :is(svg, .ic) { color: var(--c-tinta-oscura); }
@@ -761,9 +761,8 @@ main.modo-npc .tarjeta-gaturro input.nombre-tarjeta { background: linear-gradien
 .casillero .icono { box-shadow: none; }
 /* «Buscar por imagen»: el lugar donde se suelta la captura. */
 #zona-imagen { background-color: var(--c-gris-suave); }
-/* Monedas: la cantidad elegida y las líneas de «o escribí otra cantidad». */
-#cantidad-monedas { background-color: rgba(255, 255, 255, 0.14); color: #fff; }
-.separador-custom { color: rgba(255, 255, 255, 0.4); }
-.separador-custom::before, .separador-custom::after { background-color: rgba(255, 255, 255, 0.18); }
+/* Monedas y Nivel: el botón del número elegido y las líneas de «o escribí otra cantidad». */
+.chip-cantidad.activo { background: var(--c-violeta) !important; border-color: var(--c-violeta-oscuro) !important; color: var(--c-tinta) !important; }
+.separador-custom::before, .separador-custom::after { background-color: var(--c-borde); }
 /* En la columna angosta, la línea entre los grupos de pestañas. */
 @media (max-width: 1080px) { .grupo-pestanas::before { background: var(--c-borde); } }
