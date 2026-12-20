@@ -153,6 +153,8 @@ function mostrarEncode(resultado) {
     $("resumen").textContent = `Prenda trucada: ${resultado.prenda.ruta} con ${n === 1 ? "1 Pieza" : `${n} Piezas`}.` + (resultado.prenda.tipo === "mochila" ? " Está en la mochila: usalo para vestirte." : "");
   } else if (resultado?.monedas) {
     $("resumen").textContent = `Encode para recibir ${resultado.monedas.toLocaleString("es")} monedas.`;
+  } else if (resultado?.objeto) {
+    $("resumen").textContent = `Objeto de mochila (${resultado.objeto}): al usarlo quedás en el nivel ${resultado.nivel}.`;
   } else if (resultado?.nivel) {
     $("resumen").textContent = `Encode para quedar en el nivel ${resultado.nivel}.`;
   } else if (resultado?.colores) {
@@ -187,7 +189,7 @@ function actualizarControles() {
   $("usar-comportamiento").disabled = $("comportamiento-a-mano").disabled = !listo;
   $("copiar").disabled = $("guardar").disabled = !listo || !$("encode").value;
   $("entregar").disabled = !listo || (PESTANAS_DE_CANTIDAD.includes(vista) ? !$("encode").value : !items.length);
-  for (const nombre of PESTANAS_DE_CANTIDAD) $(`generar-${nombre}`).disabled = !listo;
+  for (const boton of document.querySelectorAll(".vista-cantidad button:not(.chip-cantidad)")) boton.disabled = !listo;
   $("cantidad-todos").disabled = $("aplicar-cantidad-todos").disabled = !listo || items.length === 0;
 }
 

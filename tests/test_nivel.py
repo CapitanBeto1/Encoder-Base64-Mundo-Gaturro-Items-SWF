@@ -1,4 +1,5 @@
 import base64
+import json
 import re
 
 import pytest
@@ -53,3 +54,27 @@ def test_rechaza_lo_que_no_es_un_nivel_del_juego(nucleo, nivel):
 
     assert resultado["ok"] is False
     assert "del 1 al 99" in resultado["error"]
+
+
+def atributos_del_objeto(script: str) -> tuple[str, dict]:
+    """El Item y los atributos con que llega (`inventory.addOptions <Item> <n> null <JSON>`)."""
+    linea = next(linea.split() for linea in script.splitlines() if "inventory.addOptions" in linea)
+    return linea[1], json.loads(linea[4])
+
+
+@pytest.mark.parametrize("nivel", EXPERIENCIA)
+def test_el_objeto_de_mochila_deja_la_experiencia_del_nivel_al_usarlo(nucleo, nivel):
+    resultado = nucleo.objeto_de_nivel(nivel)
+
+    ruta, atributos = atributos_del_objeto(base64.b64decode(resultado["encode"]).decode("utf-8"))
+    assert ruta == resultado["objeto"]
+    assert atributos["grabbable"] is True  # llega a la mochila
+    assert "uses" not in atributos  # sin límite de usos
+    # Al usarlo, el juego le pone al Gaturro los `attr_*`: `level` es el JSON con las tres habilidades.
+    habilidades = json.loads(atributos["attr_level"])
+    assert set(habilidades) == {"social", "competitive", "explorer"}
+    assert sum(habilidades.values()) == EXPERIENCIA[nivel]
+
+
+def test_el_objeto_de_mochila_rechaza_lo_que_no_es_un_nivel(nucleo):
+    assert nucleo.objeto_de_nivel(100)["ok"] is False

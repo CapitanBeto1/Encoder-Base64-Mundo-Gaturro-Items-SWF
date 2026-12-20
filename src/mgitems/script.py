@@ -144,6 +144,14 @@ NIVEL_MAXIMO = len(EXPERIENCIA_POR_NIVEL)
 # Lo último lo suma `levelup.explorer` (da de 10 a 100): así el juego recalcula el nivel en el momento y, si sube,
 # muestra su cartel de «subiste de nivel» con el premio de ese nivel.
 _EXPERIENCIA_DEL_LEVELUP = 10
+# El Item que llega a la mochila para subir de nivel: un objeto de la casa, sin ropa ni comportamiento propio.
+OBJETO_DE_NIVEL = "virtualGoods.tostadora"
+
+
+def _experiencia_repartida(experiencia: int) -> dict[str, int]:
+    """`experiencia` repartida en partes iguales entre las tres habilidades, cuya suma es el nivel."""
+    tercio = experiencia // 3
+    return {"social": tercio, "competitive": tercio, "explorer": experiencia - 2 * tercio}
 
 
 def generar_script_nivel(nivel: int) -> str:
@@ -152,19 +160,27 @@ def generar_script_nivel(nivel: int) -> str:
     El nivel es la suma de la experiencia de las tres habilidades (`level/social`, `level/competitive`,
     `level/explorer`); el Script las reemplaza repartiendo la experiencia de ese nivel en partes iguales.
     """
-    resto = max(EXPERIENCIA_POR_NIVEL[nivel - 1] - _EXPERIENCIA_DEL_LEVELUP, 0)
-    tercio = resto // 3
+    habilidades = _experiencia_repartida(max(EXPERIENCIA_POR_NIVEL[nivel - 1] - _EXPERIENCIA_DEL_LEVELUP, 0))
     return (
         f"initial: DO\n"
         f"{INDENTACION}on activate Ghoster\n"
         f"\n"
         f"Ghoster: DO\n"
-        f"{INDENTACION}user.attr level/social {tercio}\n"
-        f"{INDENTACION}user.attr level/competitive {tercio}\n"
-        f"{INDENTACION}user.attr level/explorer {resto - 2 * tercio}\n"
-        f"{INDENTACION}levelup.explorer {_EXPERIENCIA_DEL_LEVELUP}\n"
+        + "".join(f"{INDENTACION}user.attr level/{nombre} {valor}\n" for nombre, valor in habilidades.items())
+        + f"{INDENTACION}levelup.explorer {_EXPERIENCIA_DEL_LEVELUP}\n"
         f"{INDENTACION}    goto initial\n"
     )
+
+
+def atributos_objeto_de_nivel(nivel: int) -> dict:
+    """Atributos de un Item de mochila que, cada vez que se usa, deja al jugador en `nivel`.
+
+    Al usar un Item de mochila, el juego le pone al Gaturro sus atributos `attr_*` (`BagGuiModal`). Las tres
+    habilidades se guardan juntas en el atributo `level` del Gaturro, como texto JSON: `attr_level` lo reemplaza.
+    Sin `uses`, se puede usar sin límite. El juego recalcula el nivel al cambiar de sala.
+    """
+    experiencia = json.dumps(_experiencia_repartida(EXPERIENCIA_POR_NIVEL[nivel - 1]), separators=(",", ":"))
+    return {"grabbable": True, "session": False, "attr_level": experiencia}
 
 
 def codificar(script: str) -> str:
